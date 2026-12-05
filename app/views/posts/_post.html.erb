@@ -1,0 +1,13 @@
+<article id="<%= dom_id post %>" class="post-card">
+  <div class="post-meta">
+    <span class="anonymous-label">匿名</span>
+  </div>
+
+  <h3 class="post-title">
+    <%= post.title.presence || "無題の投稿" %>
+  </h3>
+
+  <div class="post-body">
+    <%= simple_format(post.body) %>
+  </div>
+</article>
