@@ -6,7 +6,7 @@ module My
 
     # GET /my/posts
     def index
-      @posts = current_user.posts.order(created_at: :desc)
+      @posts = current_user.posts.with_attached_image.order(created_at: :desc)
     end
   end
 end

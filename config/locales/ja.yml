@@ -9,8 +9,10 @@ ja:
       post:
         title: タイトル
         body: 本文
+        image_file: 画像
       reply:
         body: 返信
+        image_file: 画像
       user:
         name: 名前
         password: パスワード
@@ -28,6 +30,9 @@ ja:
       taken: はすでに使われています
       invalid: が正しくありません
       confirmation: が一致しません
+      image_type: はJPEG・PNG・WebP・GIFのいずれかを選んでください
+      image_too_large: は%{count}MB以下にしてください
+      image_broken: を読み込めませんでした。別の画像を選んでください
   time:
     formats:
       short_ja: "%Y/%m/%d %H:%M"

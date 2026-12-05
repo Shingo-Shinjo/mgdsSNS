@@ -1,4 +1,6 @@
 class Post < ApplicationRecord
+  include Imageable
+
   belongs_to :user, optional: true # 未ログインの投稿は user なし
   has_many :replies, dependent: :destroy
   has_many :likes, as: :likeable, dependent: :destroy

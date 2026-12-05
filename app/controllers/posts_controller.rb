@@ -1,13 +1,13 @@
 class PostsController < ApplicationController
   # GET / , GET /posts
   def index
-    @posts = Post.popular
+    @posts = Post.popular.with_attached_image
   end
 
   # GET /posts/1 （スレッド画面）
   def show
     @post = Post.find(params.expect(:id))
-    @replies = @post.replies.order(:created_at)
+    @replies = @post.replies.with_attached_image.order(:created_at)
     @reply = Reply.new
   end
 
@@ -30,6 +30,6 @@ class PostsController < ApplicationController
 
   private
     def post_params
-      params.expect(post: [ :title, :body ])
+      params.expect(post: [ :title, :body, :image_file ])
     end
 end

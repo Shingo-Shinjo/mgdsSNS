@@ -1,5 +1,5 @@
 <%# ホームに並ぶスレッド1件分。カード全体がスレッド画面へのリンク（いいねボタンだけは別に押せる） %>
-<article id="<%= dom_id(post) %>" class="thread-card">
+<article id="<%= dom_id(post) %>" class="thread-card<%= " has-image" if post.image.attached? %>">
   <div class="post-meta">
     <span class="anonymous-label">匿名</span>
     <time datetime="<%= post.created_at.iso8601 %>"><%= l post.created_at, format: :short_ja %></time>
@@ -10,6 +10,13 @@
   </h3>
 
   <p class="thread-card-body"><%= post.body %></p>
+
+  <% if post.image.attached? %>
+    <%# 16:9 の枠に cover で収める。縦長・横長どちらでもカードの形が変わらない %>
+    <div class="card-image">
+      <%= image_tag post.image_for_card, alt: "投稿画像", loading: "lazy", decoding: "async" %>
+    </div>
+  <% end %>
 
   <div class="card-footer">
     <span class="reply-count"><%= icon(:reply, size: 18) %><%= post.replies_count %></span>

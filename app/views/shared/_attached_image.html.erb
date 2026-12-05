@@ -1,0 +1,8 @@
+<%# スレッド・返信の画像。画面幅に合わせて縦横比を保ったまま縮小し、押すと元のサイズで開く %>
+<% if record.image.attached? %>
+  <figure class="<%= css %>">
+    <%= link_to rails_blob_path(record.image), target: "_blank", rel: "noopener", title: "画像を大きく表示" do %>
+      <%= image_tag record.image, alt: "投稿画像", loading: "lazy", decoding: "async" %>
+    <% end %>
+  </figure>
+<% end %>

@@ -11,6 +11,8 @@
     <%= simple_format(post.body) %>
   </div>
 
+  <%= render "shared/attached_image", record: post, css: "post-image" %>
+
   <div class="card-footer">
     <span class="reply-count"><%= icon(:reply, size: 18) %><%= post.replies_count %></span>
     <%= render "likes/button", likeable: post %>

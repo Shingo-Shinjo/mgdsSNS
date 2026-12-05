@@ -51,6 +51,26 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".post-card", text: /bob/, count: 0
   end
 
+  test "画像付きで投稿すると、スレッド画面とホームに画像が出る" do
+    post posts_url, params: { post: { body: "写真付き", image_file: fixture_file_upload("with_gps.jpg", "image/jpeg") } }
+    created = Post.last
+    assert created.image.attached?
+
+    follow_redirect!
+    assert_select ".post-card .post-image img"
+
+    get root_url
+    assert_select "#post_#{created.id}.has-image .card-image img"
+  end
+
+  test "画像以外のファイルではエラーになる" do
+    assert_no_difference("Post.count") do
+      post posts_url, params: { post: { body: "偽物", image_file: fixture_file_upload("not_image.jpg", "image/jpeg") } }
+    end
+    assert_response :unprocessable_content
+    assert_select ".form-errors", /画像はJPEG/
+  end
+
   test "未ログインでも投稿でき、ユーザーには紐づかない" do
     post posts_url, params: { post: { body: "匿名で投稿" } }
     assert_nil Post.last.user

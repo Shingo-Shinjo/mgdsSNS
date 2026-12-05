@@ -9,6 +9,8 @@
     <%= simple_format(reply.body) %>
   </div>
 
+  <%= render "shared/attached_image", record: reply, css: "post-image reply-image" %>
+
   <div class="card-footer card-footer-end">
     <%= render "likes/button", likeable: reply %>
   </div>

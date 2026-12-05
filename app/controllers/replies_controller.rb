@@ -9,13 +9,13 @@ class RepliesController < ApplicationController
       redirect_to post_path(@post, anchor: helpers.dom_id(@reply)), notice: "返信しました。"
     else
       # 失敗したらスレッド画面をエラー付きで表示し直す
-      @replies = @post.replies.order(:created_at)
+      @replies = @post.replies.with_attached_image.order(:created_at)
       render "posts/show", status: :unprocessable_content
     end
   end
 
   private
     def reply_params
-      params.expect(reply: [ :body ])
+      params.expect(reply: [ :body, :image_file ])
     end
 end

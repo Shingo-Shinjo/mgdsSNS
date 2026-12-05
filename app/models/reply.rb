@@ -1,4 +1,6 @@
 class Reply < ApplicationRecord
+  include Imageable
+
   # counter_cache: 返信の作成・削除時に posts.replies_count を自動で増減する
   belongs_to :post, counter_cache: true
   belongs_to :user, optional: true # 未ログインの返信は user なし
