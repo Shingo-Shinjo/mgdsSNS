@@ -950,3 +950,93 @@ a { color: var(--blue-700); }
 
 .hashtag-title { color: var(--blue-600); font-size: 1.2rem; }
 .search-count { color: var(--muted); font-size: 0.85rem; font-weight: 400; }
+
+/* ---------- 公開準備：ボット対策・運営・ページ分け・規約 ---------- */
+
+/* ハニーポット：画面の外に出して人には見せない（display:none だとボットが無視することがあるため） */
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-consent {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-actions form { margin: 0; }
+
+.admin-delete {
+  padding: 4px 12px;
+  border: 1px solid #fecaca;
+  border-radius: 999px;
+  background: #fff;
+  color: #b91c1c;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-delete:hover { background: #fef2f2; }
+
+/* 自分の投稿のいいね：数だけ見せて押せないようにする */
+.like-button.is-own {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.like-button.is-own:hover {
+  background: transparent;
+  color: var(--muted);
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.page-link {
+  padding: 8px 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.page-link:hover { background: var(--blue-50); }
+.page-current { color: var(--muted); font-size: 0.9rem; }
+
+.legal-page {
+  max-width: 720px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.legal-page h2 {
+  margin: 28px 0 8px;
+  color: var(--blue-900);
+  font-size: 1.1rem;
+}
+
+.legal-page li { margin-bottom: 6px; }
+.legal-meta { color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 600px) {
+  .legal-page { padding: 18px; }
+}

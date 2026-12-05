@@ -2,12 +2,13 @@
 
 <section>
   <h1 class="section-title">自分の投稿</h1>
-  <p class="form-lead">あなたが立てたスレッドです（<%= @posts.size %>件）。ほかの人からは「匿名」として表示されています。</p>
+  <p class="form-lead">あなたが立てたスレッドです（<%= @total %>件）。ほかの人からは「匿名」として表示されています。</p>
 
   <% if @posts.any? %>
     <div class="thread-grid">
       <%= render partial: "posts/thread_card", collection: @posts, as: :post %>
     </div>
+    <%= render "shared/pagination" %>
   <% else %>
     <p class="empty-message">
       まだ投稿していません。<%= link_to "最初のスレッドを立ててみましょう", new_post_path %>。

@@ -17,6 +17,9 @@
     <p class="form-hint">JPEG・PNG・WebP・GIF、10MBまで。写真の位置情報は自動で削除されます。</p>
   </div>
 
+  <%= render "shared/honeypot" %>
+  <%= render "shared/consent", action: "投稿すると" %>
+
   <div class="form-actions">
     <%= form.submit "投稿する", class: "button-primary" %>
   </div>

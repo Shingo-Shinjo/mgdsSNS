@@ -24,14 +24,19 @@ Rails.application.configure do
   # Store uploaded files on the local file system (see config/storage.yml for options).
   config.active_storage.service = :local
 
-  # Assume all access to the app is happening through a SSL-terminating reverse proxy.
-  # config.assume_ssl = true
+  # HTTPS の強制。本番（公開）では必ず有効にする。
+  # - HTTP で来たアクセスを HTTPS に転送し、HSTS ヘッダーを付け、Cookie を HTTPS のときだけ送る
+  # - 自宅LAN内で HTTP のまま使うときだけ FORCE_SSL=false にする（script/lan_server が設定する）
+  force_ssl = ENV.fetch("FORCE_SSL", "true") != "false"
+  config.force_ssl = force_ssl
 
-  # Force all access to the app over SSL, use Strict-Transport-Security, and use secure cookies.
-  # config.force_ssl = true
+  # 「前にいるプロキシが HTTPS を処理済みなので、すべて HTTPS とみなす」設定。
+  # 普通のプロキシ（kamal-proxy など）は X-Forwarded-Proto ヘッダーで HTTPS かどうかを伝えるので不要。
+  # そのヘッダーを送らないプロキシの後ろで動かすときだけ ASSUME_SSL=true にする
+  config.assume_ssl = ENV["ASSUME_SSL"] == "true"
 
-  # Skip http-to-https redirect for the default health check endpoint.
-  # config.ssl_options = { redirect: { exclude: ->(request) { request.path == "/up" } } }
+  # ヘルスチェック（/up）は HTTPS への転送から外す
+  config.ssl_options = { redirect: { exclude: ->(request) { request.path == "/up" } } }
 
   # Log to STDOUT with the current request id as a default log tag.
   config.log_tags = [ :request_id ]

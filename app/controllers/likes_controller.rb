@@ -1,5 +1,6 @@
 class LikesController < ApplicationController
   before_action :require_login
+  rate_limit to: 60, within: 1.minute, with: -> { too_many_requests }
   before_action :set_likeable
 
   # POST /posts/:post_id/like , POST /replies/:reply_id/like
@@ -7,7 +8,7 @@ class LikesController < ApplicationController
     begin
       Like.find_or_create_by!(user: current_user, likeable: @likeable)
     rescue ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid
-      # ほぼ同時に2回押された場合。2件目は制約で止まるので、何もせずにボタンを返す
+      # 2回目のいいね（同時押し）や自分の投稿へのいいねは保存されない。何もせずにボタンを返す
     end
     respond_with_button
   end

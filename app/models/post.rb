@@ -1,5 +1,8 @@
 class Post < ApplicationRecord
   include Imageable
+  include PostingInterval
+
+  posting_interval 1.minute # スレッドは1分に1本まで
 
   belongs_to :user, optional: true # 未ログインの投稿は user なし
   has_many :replies, dependent: :destroy

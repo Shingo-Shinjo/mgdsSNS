@@ -15,6 +15,12 @@
 
   <div class="card-footer">
     <span class="reply-count"><%= icon(:reply, size: 18) %><%= post.replies_count %></span>
-    <%= render "likes/button", likeable: post %>
+    <div class="card-actions">
+      <% if admin? %>
+        <%= button_to "削除", post_path(post), method: :delete, class: "admin-delete",
+              form: { data: { turbo_confirm: "このスレッドを削除しますか？返信もすべて消えます。" } } %>
+      <% end %>
+      <%= render "likes/button", likeable: post %>
+    </div>
   </div>
 </article>

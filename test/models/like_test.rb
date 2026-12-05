@@ -23,13 +23,18 @@ class LikeTest < ActiveSupport::TestCase
     end
   end
 
-  test "持ち主に通知が届く（自分でいいねした場合も届く）" do
+  test "持ち主に通知が届く" do
     assert_difference -> { users(:alice).notifications.count }, 1 do
       Like.create!(user: users(:bob), likeable: posts(:one))
     end
-    assert_difference -> { users(:alice).notifications.count }, 1 do
-      Like.create!(user: users(:alice), likeable: posts(:one))
-    end
+  end
+
+  test "自分の投稿・返信にはいいねできない" do
+    own_post = Like.new(user: users(:alice), likeable: posts(:one))
+    assert_not own_post.valid?
+    assert_includes own_post.errors.full_messages, "自分の投稿にはいいねできません"
+
+    assert_not Like.new(user: users(:bob), likeable: replies(:first)).valid?
   end
 
   test "持ち主のいない投稿へのいいねは通知しない" do

@@ -21,8 +21,8 @@ class ReplyNotificationTest < ActiveSupport::TestCase
     assert_equal "あなたのスレッドに返信がありました", users(:alice).notifications.last.message
   end
 
-  test "自分のスレッドに自分で返信しても通知が届く" do
-    assert_difference -> { users(:alice).notifications.count }, 1 do
+  test "自分のスレッドへの自分の返信は通知しない" do
+    assert_no_difference "Notification.count" do
       posts(:one).replies.create!(body: "自分で返信", user: users(:alice))
     end
   end

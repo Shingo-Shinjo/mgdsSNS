@@ -11,6 +11,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 export RAILS_ENV=production
+export FORCE_SSL=false         # 自宅LANは HTTP で使うので、HTTPS の強制を外す（公開時は外さない）
 export SOLID_QUEUE_IN_PUMA=1   # 画像の解析などのバックグラウンド処理を、Webサーバーの中で一緒に動かす
 BIND="${BIND:-0.0.0.0}"
 PORT="${PORT:-3000}"

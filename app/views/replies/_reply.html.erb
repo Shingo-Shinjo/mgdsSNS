@@ -12,6 +12,12 @@
   <%= render "shared/attached_image", record: reply, css: "post-image reply-image" %>
 
   <div class="card-footer card-footer-end">
-    <%= render "likes/button", likeable: reply %>
+    <div class="card-actions">
+      <% if admin? %>
+        <%= button_to "削除", reply_path(reply), method: :delete, class: "admin-delete",
+              form: { data: { turbo_confirm: "この返信を削除しますか？" } } %>
+      <% end %>
+      <%= render "likes/button", likeable: reply %>
+    </div>
   </div>
 </article>

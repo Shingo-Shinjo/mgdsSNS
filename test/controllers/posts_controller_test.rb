@@ -76,9 +76,43 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
     assert_nil Post.last.user
   end
 
-  test "編集と削除のルートはない" do
+  test "編集のルートはない" do
     assert_raises(NameError) { edit_post_url(@post) }
-    delete "/posts/#{@post.id}"
-    assert_response :not_found
+  end
+
+  test "投稿者の IP アドレスが記録されるが、画面には出ない" do
+    post posts_url, params: { post: { body: "IPの記録" } }
+    assert_equal "127.0.0.1", Post.last.ip_address
+
+    follow_redirect!
+    assert_no_match "127.0.0.1", response.body
+  end
+
+  test "スレッドは同じ人が1分以内に続けて立てられない" do
+    post posts_url, params: { post: { body: "1本目" } }
+    assert_no_difference("Post.count") do
+      post posts_url, params: { post: { body: "2本目" } }
+    end
+    assert_response :unprocessable_content
+    assert_select ".form-errors", /前の投稿から1分あけてください/
+
+    travel 61.seconds do
+      assert_difference("Post.count") do
+        post posts_url, params: { post: { body: "1分後の2本目" } }
+      end
+    end
+  end
+
+  test "ハニーポットに入力があるとボットとして弾く" do
+    assert_no_difference("Post.count") do
+      post posts_url, params: { website: "http://spam.example", post: { body: "宣伝です" } }
+    end
+    assert_response :unprocessable_content
+  end
+
+  test "フォームにハニーポットと同意の表示がある" do
+    get new_post_url
+    assert_select ".hp-field input[name=website]"
+    assert_select ".form-consent a[href=?]", terms_path
   end
 end

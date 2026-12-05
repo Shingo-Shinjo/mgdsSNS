@@ -4,8 +4,6 @@
 #   "#雑談 猫 犬" → すべての条件を満たすスレッド（AND）
 # 返信の中身は検索しない。
 class PostSearch
-  MAX_RESULTS = 100
-
   attr_reader :query, :words, :tags
 
   def initialize(query)
@@ -36,6 +34,6 @@ class PostSearch
       pattern = "%#{Post.sanitize_sql_like(word)}%"
       scope = scope.where("posts.title LIKE :pattern ESCAPE '\\' OR posts.body LIKE :pattern ESCAPE '\\'", pattern: pattern)
     end
-    scope.with_attached_image.order(created_at: :desc).limit(MAX_RESULTS)
+    scope.with_attached_image.order(created_at: :desc)
   end
 end

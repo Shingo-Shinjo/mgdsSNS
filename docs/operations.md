@@ -61,10 +61,35 @@ cp -r storage ~/backup/anonymous_sns-storage-$(date +%Y%m%d)
 RAILS_ENV=production bin/rails tags:refresh
 ```
 
+## 運営アカウント
+
+投稿・返信を削除できるのは運営アカウントだけです。新規登録したユーザーを、コマンドで運営にします。
+
+```sh
+RAILS_ENV=production bin/rails "admin:grant[名前]"   # 運営にする
+RAILS_ENV=production bin/rails "admin:revoke[名前]"  # 運営から外す
+RAILS_ENV=production bin/rails admin:list            # 一覧
+```
+
+運営でログインすると、スレッドと返信に「削除」ボタンが出ます。スレッドを消すと、その返信もまとめて消えます。
+
+## IP アドレス（開示請求などへの対応）
+
+投稿・返信の IP アドレスは画面には出さず、DB にだけ記録しています。**法的な対応と連投防止以外には使いません**（プライバシーポリシーに書いた約束）。
+裁判所などから求められたときは、スレッドの番号（URL の `/posts/123` の 123）から調べます。
+
+```sh
+RAILS_ENV=production bin/rails runner 'p Post.find(123).slice(:id, :ip_address, :created_at)'
+RAILS_ENV=production bin/rails runner 'Post.find(123).replies.each { |r| p r.slice(:id, :ip_address, :created_at) }'
+```
+
+保存期間は **6か月** です。毎日4時に `PurgeOldIpAddressesJob` が動き、期限を過ぎた IP を消します（サーバーが動いている間だけ）。
+
 ## 本番モードの中身（参考）
 | 設定 | 内容 |
 |---|---|
 | DB | `storage/production.sqlite3`（本体）、`_cache`・`_queue`・`_cable`（Rails 8 の Solid Cache / Queue / Cable 用） |
 | バックグラウンド処理 | `SOLID_QUEUE_IN_PUMA=1` で、Webサーバー（Puma）の中で一緒に動かす（画像の解析など） |
-| HTTPS | 強制していない（`config.force_ssl` はコメントアウトのまま）。LAN 内の HTTP で使うため |
+| HTTPS | 本番は強制（HTTP → HTTPS に転送、HSTS、`secure` Cookie）。`script/lan_server` だけ `FORCE_SSL=false` で外している（LAN 内の HTTP で使うため）。公開するときは外さない |
+| CSP | スクリプトは自サイトと nonce 付きのものだけ許可 |
 | 秘密鍵 | `config/master.key`（git の管理外） |

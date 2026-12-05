@@ -11,6 +11,9 @@
     <%= form.file_field :image_file, accept: "image/jpeg,image/png,image/webp,image/gif", class: "form-file" %>
   </div>
 
+  <%= render "shared/honeypot" %>
+  <%= render "shared/consent", action: "返信すると" %>
+
   <div class="form-actions">
     <%= form.submit "返信する", class: "button-primary" %>
   </div>

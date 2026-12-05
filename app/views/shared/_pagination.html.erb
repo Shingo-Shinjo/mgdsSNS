@@ -1,0 +1,16 @@
+<%# 前のページ／次のページ。検索語（q）は引き継ぐ %>
+<% if @prev_page || @next_page %>
+  <nav class="pagination" aria-label="ページ">
+    <% if @prev_page %>
+      <%= link_to "← 前のページ", url_for(q: params[:q].presence, page: (@prev_page > 1 ? @prev_page : nil)), class: "page-link", rel: "prev" %>
+    <% else %>
+      <span></span>
+    <% end %>
+    <span class="page-current"><%= @page %> ページ目</span>
+    <% if @next_page %>
+      <%= link_to "次のページ →", url_for(q: params[:q].presence, page: @next_page), class: "page-link", rel: "next" %>
+    <% else %>
+      <span></span>
+    <% end %>
+  </nav>
+<% end %>

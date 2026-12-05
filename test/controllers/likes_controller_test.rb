@@ -27,6 +27,17 @@ class LikesControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "自分の投稿にはいいねできず、ボタンも押せない表示になる" do
+    log_in_as users(:alice)
+    assert_no_difference("Like.count") do
+      post post_like_url(posts(:one)), as: :turbo_stream
+    end
+
+    get post_url(posts(:one))
+    assert_select "#like_post_#{posts(:one).id} .like-button.is-own"
+    assert_select "#like_post_#{posts(:one).id} form", 0
+  end
+
   test "返信にもいいねできる" do
     log_in_as users(:alice)
     assert_difference -> { replies(:first).reload.likes_count }, 1 do

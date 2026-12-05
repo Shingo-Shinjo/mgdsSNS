@@ -22,6 +22,8 @@
       <%= form.textarea :message, rows: 8, class: "form-textarea", required: true, maxlength: 2000 %>
     </div>
 
+    <%= render "shared/honeypot" %>
+
     <div class="form-actions">
       <%= form.submit "送信する", class: "button-primary" %>
     </div>

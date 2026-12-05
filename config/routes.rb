@@ -1,12 +1,12 @@
 Rails.application.routes.draw do
   root "posts#index"
 
-  # 編集・削除はいったん無効。一覧・詳細（スレッド）・新規投稿だけ
-  resources :posts, only: %i[ index show new create ] do
+  # 編集はなし。削除は運営のみ（コントローラーで確認）
+  resources :posts, only: %i[ index show new create destroy ] do
     resources :replies, only: %i[ create ]
     resource :like, only: %i[ create destroy ]
   end
-  resources :replies, only: [] do
+  resources :replies, only: %i[ destroy ] do
     resource :like, only: %i[ create destroy ]
   end
 
@@ -25,6 +25,10 @@ Rails.application.routes.draw do
   namespace :my do
     resources :posts, only: %i[ index ]
   end
+
+  # 利用規約・プライバシーポリシー
+  get "terms" => "pages#terms", as: :terms
+  get "privacy" => "pages#privacy", as: :privacy
 
   # お問い合わせ
   get "contact" => "inquiries#new", as: :new_inquiry

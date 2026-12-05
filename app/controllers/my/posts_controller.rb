@@ -6,7 +6,8 @@ module My
 
     # GET /my/posts
     def index
-      @posts = current_user.posts.with_attached_image.order(created_at: :desc)
+      @total = current_user.posts.count
+      @posts = paginate(current_user.posts.with_attached_image.order(created_at: :desc))
     end
   end
 end

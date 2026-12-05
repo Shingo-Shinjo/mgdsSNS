@@ -7,6 +7,7 @@
     <div class="thread-grid">
       <%= render partial: "posts/thread_card", collection: @posts, as: :post %>
     </div>
+    <%= render "shared/pagination" %>
   <% else %>
     <p class="empty-message">
       まだスレッドがありません。最初の投稿をしてみましょう。

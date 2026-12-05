@@ -17,13 +17,14 @@
       <% else %>
         「<%= @search.query %>」の検索結果
       <% end %>
-      <span class="search-count"><%= @posts.size %>件<%= "（新しい順に最大#{PostSearch::MAX_RESULTS}件）" if @posts.size >= PostSearch::MAX_RESULTS %></span>
+      <span class="search-count"><%= @total %>件（新しい順）</span>
     </p>
 
     <% if @posts.any? %>
       <div class="thread-grid">
         <%= render partial: "posts/thread_card", collection: @posts, as: :post %>
       </div>
+      <%= render "shared/pagination" %>
     <% else %>
       <p class="empty-message">見つかりませんでした。別のキーワードやタグで探してみてください。</p>
     <% end %>

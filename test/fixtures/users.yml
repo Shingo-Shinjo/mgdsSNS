@@ -5,3 +5,8 @@ alice:
 bob:
   name: bob
   password_digest: <%= BCrypt::Password.create("password123") %>
+
+admin:
+  name: unei
+  admin: true
+  password_digest: <%= BCrypt::Password.create("password123") %>

@@ -33,6 +33,8 @@ ja:
       image_type: はJPEG・PNG・WebP・GIFのいずれかを選んでください
       image_too_large: は%{count}MB以下にしてください
       image_broken: を読み込めませんでした。別の画像を選んでください
+      posting_too_fast: "連続では投稿できません。前の投稿から%{interval}あけてください"
+      own_content: 自分の投稿にはいいねできません
   time:
     formats:
       short_ja: "%Y/%m/%d %H:%M"

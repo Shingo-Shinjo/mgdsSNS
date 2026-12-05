@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_05_070001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_05_080001) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -76,7 +76,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_070001) do
     t.integer "replies_count", default: 0, null: false
     t.integer "user_id"
     t.integer "likes_count", default: 0, null: false
+    t.string "ip_address"
+    t.index ["ip_address", "created_at"], name: "index_posts_on_ip_address_and_created_at"
     t.index ["replies_count", "created_at"], name: "index_posts_on_replies_count_and_created_at"
+    t.index ["user_id", "created_at"], name: "index_posts_on_user_id_and_created_at"
     t.index ["user_id"], name: "index_posts_on_user_id"
   end
 
@@ -87,7 +90,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_070001) do
     t.datetime "updated_at", null: false
     t.integer "user_id"
     t.integer "likes_count", default: 0, null: false
+    t.string "ip_address"
+    t.index ["ip_address", "created_at"], name: "index_replies_on_ip_address_and_created_at"
     t.index ["post_id"], name: "index_replies_on_post_id"
+    t.index ["user_id", "created_at"], name: "index_replies_on_user_id_and_created_at"
     t.index ["user_id"], name: "index_replies_on_user_id"
   end
 
@@ -113,6 +119,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_070001) do
     t.string "password_digest", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "admin", default: false, null: false
     t.index ["name"], name: "index_users_on_name", unique: true
   end
 

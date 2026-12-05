@@ -1,4 +1,7 @@
 class InquiriesController < ApplicationController
+  before_action :reject_bots, only: :create
+  rate_limit to: 5, within: 10.minutes, only: :create, with: -> { too_many_requests }
+
   # GET /contact
   def new
     @inquiry = Inquiry.new

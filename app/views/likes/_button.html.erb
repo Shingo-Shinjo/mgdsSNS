@@ -1,14 +1,21 @@
-<%# いいねボタン。押すと Turbo Stream でこの div だけが差し替わる %>
+<%# いいねボタン。押すと Turbo Stream でこの div だけが差し替わる。自分の投稿には押せない %>
 <% liked = logged_in? && current_user.liked?(likeable) %>
 <% path = likeable.is_a?(Post) ? post_like_path(likeable) : reply_like_path(likeable) %>
 <div id="<%= dom_id(likeable, :like) %>" class="like-box">
-  <%= button_to path,
-        method: liked ? :delete : :post,
-        class: [ "like-button", ("is-liked" if liked) ],
-        form_class: "like-form",
-        title: (logged_in? ? (liked ? "いいねを取り消す" : "いいね") : "ログインするといいねできます"),
-        aria: { pressed: liked, label: "いいね #{likeable.likes_count}件" } do %>
-    <%= icon(:heart, size: 20, filled: liked) %>
-    <span class="like-count"><%= likeable.likes_count %></span>
+  <% if Like.own_content?(current_user, likeable) %>
+    <span class="like-button is-own" title="自分の投稿にはいいねできません" aria-label="いいね <%= likeable.likes_count %>件">
+      <%= icon(:heart, size: 20) %>
+      <span class="like-count"><%= likeable.likes_count %></span>
+    </span>
+  <% else %>
+    <%= button_to path,
+          method: liked ? :delete : :post,
+          class: [ "like-button", ("is-liked" if liked) ],
+          form_class: "like-form",
+          title: (logged_in? ? (liked ? "いいねを取り消す" : "いいね") : "ログインするといいねできます"),
+          aria: { pressed: liked, label: "いいね #{likeable.likes_count}件" } do %>
+      <%= icon(:heart, size: 20, filled: liked) %>
+      <span class="like-count"><%= likeable.likes_count %></span>
+    <% end %>
   <% end %>
 </div>
