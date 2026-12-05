@@ -19,6 +19,7 @@ class PostsController < ApplicationController
   # POST /posts
   def create
     @post = Post.new(post_params)
+    @post.user = current_user # 未ログインなら nil（匿名のまま）
 
     if @post.save
       redirect_to @post, notice: "投稿しました。"

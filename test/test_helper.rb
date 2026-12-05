@@ -13,3 +13,13 @@ module ActiveSupport
     # Add more helper methods to be used by all tests here...
   end
 end
+
+module LoginHelper
+  def log_in_as(user, password: "password123")
+    post session_url, params: { name: user.name, password: password }
+  end
+end
+
+class ActionDispatch::IntegrationTest
+  include LoginHelper
+end

@@ -1,0 +1,23 @@
+<% content_for :title, "ログイン | メガデスちゃんねる" %>
+
+<div class="form-page">
+  <h1 class="page-title">ログイン</h1>
+
+  <%= form_with(url: session_path, class: "post-form") do |form| %>
+    <div class="form-field">
+      <%= form.label :name, "名前" %>
+      <%= form.text_field :name, value: params[:name], class: "form-input", required: true, autocomplete: "username" %>
+    </div>
+
+    <div class="form-field">
+      <%= form.label :password, "パスワード" %>
+      <%= form.password_field :password, class: "form-input", required: true, autocomplete: "current-password" %>
+    </div>
+
+    <div class="form-actions">
+      <%= form.submit "ログイン", class: "button-primary" %>
+    </div>
+  <% end %>
+
+  <p class="form-switch">はじめての方は <%= link_to "新規登録", signup_path %></p>
+</div>

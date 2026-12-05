@@ -1,0 +1,7 @@
+alice:
+  name: alice
+  password_digest: <%= BCrypt::Password.create("password123") %>
+
+bob:
+  name: bob
+  password_digest: <%= BCrypt::Password.create("password123") %>

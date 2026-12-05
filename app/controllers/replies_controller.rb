@@ -3,6 +3,7 @@ class RepliesController < ApplicationController
   def create
     @post = Post.find(params.expect(:post_id))
     @reply = @post.replies.build(reply_params)
+    @reply.user = current_user # 未ログインなら nil
 
     if @reply.save
       redirect_to post_path(@post, anchor: helpers.dom_id(@reply)), notice: "返信しました。"

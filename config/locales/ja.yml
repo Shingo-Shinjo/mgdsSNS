@@ -3,17 +3,31 @@ ja:
     models:
       post: 投稿
       reply: 返信
+      user: ユーザー
+      inquiry: お問い合わせ
     attributes:
       post:
         title: タイトル
         body: 本文
       reply:
         body: 返信
+      user:
+        name: 名前
+        password: パスワード
+        password_confirmation: パスワード（確認）
+      inquiry:
+        name: お名前
+        email: メールアドレス
+        message: お問い合わせ内容
   errors:
     format: "%{attribute}%{message}"
     messages:
       blank: を入力してください
       too_long: は%{count}文字以内で入力してください
+      too_short: は%{count}文字以上で入力してください
+      taken: はすでに使われています
+      invalid: が正しくありません
+      confirmation: が一致しません
   time:
     formats:
       short_ja: "%Y/%m/%d %H:%M"

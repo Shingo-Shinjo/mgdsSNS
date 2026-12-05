@@ -1,0 +1,29 @@
+<% content_for :title, "お問い合わせ | メガデスちゃんねる" %>
+
+<div class="form-page">
+  <h1 class="page-title">お問い合わせ</h1>
+  <p class="form-lead">ご意見・不具合の報告などはこちらからお送りください。名前とメールアドレスは省略できます。</p>
+
+  <%= form_with(model: @inquiry, url: inquiries_path, class: "post-form") do |form| %>
+    <%= render "shared/form_errors", record: @inquiry %>
+
+    <div class="form-field">
+      <%= form.label :name, "お名前（任意）" %>
+      <%= form.text_field :name, class: "form-input", maxlength: 50 %>
+    </div>
+
+    <div class="form-field">
+      <%= form.label :email, "メールアドレス（任意・返信が必要な場合）" %>
+      <%= form.email_field :email, class: "form-input", maxlength: 255 %>
+    </div>
+
+    <div class="form-field">
+      <%= form.label :message, "お問い合わせ内容" %>
+      <%= form.textarea :message, rows: 8, class: "form-textarea", required: true, maxlength: 2000 %>
+    </div>
+
+    <div class="form-actions">
+      <%= form.submit "送信する", class: "button-primary" %>
+    </div>
+  <% end %>
+</div>

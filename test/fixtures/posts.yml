@@ -1,4 +1,5 @@
 one:
+  user: alice
   title: よく伸びているスレッド
   body: みんなで話しましょう
   replies_count: 2

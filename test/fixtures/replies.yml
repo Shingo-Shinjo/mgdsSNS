@@ -1,5 +1,6 @@
 first:
   post: one
+  user: bob
   body: 最初の返信
   created_at: <%= 1.day.ago %>
 

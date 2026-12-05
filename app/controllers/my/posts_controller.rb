@@ -1,0 +1,12 @@
+module My
+  # ログイン中のユーザー自身の投稿一覧。URL にユーザーIDを含めず current_user から引くので、
+  # 他人の一覧は見られない
+  class PostsController < ApplicationController
+    before_action :require_login
+
+    # GET /my/posts
+    def index
+      @posts = current_user.posts.order(created_at: :desc)
+    end
+  end
+end

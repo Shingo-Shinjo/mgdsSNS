@@ -1,0 +1,27 @@
+<% content_for :title, "通知 | メガデスちゃんねる" %>
+
+<section>
+  <h1 class="section-title">通知</h1>
+
+  <% if @notifications.any? %>
+    <ul class="notification-list">
+      <% @notifications.each do |notification| %>
+        <li>
+          <%= link_to post_path(notification.target_post, anchor: notification.target_anchor),
+                class: [ "notification-item", ("is-new" if @unread_ids.include?(notification.id)) ] do %>
+            <span class="notification-icon notification-<%= notification.notifiable_type.downcase %>">
+              <%= icon(notification.notifiable.is_a?(Like) ? :heart : :reply, size: 22, filled: notification.notifiable.is_a?(Like)) %>
+            </span>
+            <span class="notification-text">
+              <strong><%= notification.message %></strong>
+              <span class="notification-excerpt"><%= notification.excerpt %></span>
+              <time datetime="<%= notification.created_at.iso8601 %>"><%= l notification.created_at, format: :short_ja %></time>
+            </span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="empty-message">まだ通知はありません。スレッドに返信やいいねが付くとここに届きます。</p>
+  <% end %>
+</section>

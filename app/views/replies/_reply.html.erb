@@ -8,4 +8,8 @@
   <div class="post-body">
     <%= simple_format(reply.body) %>
   </div>
+
+  <div class="card-footer card-footer-end">
+    <%= render "likes/button", likeable: reply %>
+  </div>
 </article>

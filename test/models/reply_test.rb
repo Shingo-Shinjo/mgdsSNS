@@ -12,3 +12,24 @@ class ReplyTest < ActiveSupport::TestCase
     end
   end
 end
+
+class ReplyNotificationTest < ActiveSupport::TestCase
+  test "スレッドに返信が付くと、スレッドを立てた人に通知が届く" do
+    assert_difference -> { users(:alice).notifications.count }, 1 do
+      posts(:one).replies.create!(body: "返信", user: users(:bob))
+    end
+    assert_equal "あなたのスレッドに返信がありました", users(:alice).notifications.last.message
+  end
+
+  test "自分のスレッドに自分で返信しても通知が届く" do
+    assert_difference -> { users(:alice).notifications.count }, 1 do
+      posts(:one).replies.create!(body: "自分で返信", user: users(:alice))
+    end
+  end
+
+  test "持ち主のいないスレッドへの返信は通知しない" do
+    assert_no_difference "Notification.count" do
+      posts(:two).replies.create!(body: "匿名スレッドへの返信")
+    end
+  end
+end

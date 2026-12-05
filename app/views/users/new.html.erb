@@ -1,0 +1,31 @@
+<% content_for :title, "新規登録 | メガデスちゃんねる" %>
+
+<div class="form-page">
+  <h1 class="page-title">新規登録</h1>
+  <p class="form-lead">名前とパスワードだけで登録できます。投稿や返信の画面には名前は表示されず、これまでどおり「匿名」と表示されます。</p>
+
+  <%= form_with(model: @user, class: "post-form") do |form| %>
+    <%= render "shared/form_errors", record: @user %>
+
+    <div class="form-field">
+      <%= form.label :name, "名前（20文字まで）" %>
+      <%= form.text_field :name, class: "form-input", required: true, maxlength: 20, autocomplete: "username" %>
+    </div>
+
+    <div class="form-field">
+      <%= form.label :password, "パスワード（8文字以上）" %>
+      <%= form.password_field :password, class: "form-input", required: true, minlength: 8, autocomplete: "new-password" %>
+    </div>
+
+    <div class="form-field">
+      <%= form.label :password_confirmation, "パスワード（確認）" %>
+      <%= form.password_field :password_confirmation, class: "form-input", required: true, autocomplete: "new-password" %>
+    </div>
+
+    <div class="form-actions">
+      <%= form.submit "登録する", class: "button-primary" %>
+    </div>
+  <% end %>
+
+  <p class="form-switch">すでに登録済みの方は <%= link_to "ログイン", new_session_path %></p>
+</div>

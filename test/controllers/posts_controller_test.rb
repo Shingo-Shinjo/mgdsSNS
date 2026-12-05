@@ -40,6 +40,22 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
     assert_select "form.reply-form"
   end
 
+  test "ログインして投稿すると自分のユーザーに紐づくが、画面は匿名のまま" do
+    log_in_as users(:bob)
+    post posts_url, params: { post: { body: "ログインして投稿" } }
+    created = Post.last
+    assert_equal users(:bob), created.user
+
+    follow_redirect!
+    assert_select ".post-card .anonymous-label", "匿名"
+    assert_select ".post-card", text: /bob/, count: 0
+  end
+
+  test "未ログインでも投稿でき、ユーザーには紐づかない" do
+    post posts_url, params: { post: { body: "匿名で投稿" } }
+    assert_nil Post.last.user
+  end
+
   test "編集と削除のルートはない" do
     assert_raises(NameError) { edit_post_url(@post) }
     delete "/posts/#{@post.id}"

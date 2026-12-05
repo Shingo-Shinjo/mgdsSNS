@@ -24,24 +24,95 @@
   </head>
 
   <body>
-    <header class="site-header">
-      <div class="site-header-inner">
+    <%# スマホだけで出る上部バー（PCでは左ツールバーにロゴがある） %>
+    <header class="mobile-header">
+      <%= link_to "メガデスちゃんねる", root_path, class: "site-title" %>
+      <% if logged_in? %>
+        <span class="mobile-user"><%= icon(:user, size: 18) %><%= current_user.name %></span>
+      <% else %>
+        <%= link_to "ログイン", new_session_path, class: "mobile-login" %>
+      <% end %>
+    </header>
+
+    <div class="app-shell">
+      <%# 左：ツールバー %>
+      <aside class="sidebar-left">
         <div class="site-brand">
           <%= link_to "メガデスちゃんねる", root_path, class: "site-title" %>
           <p class="site-tagline">気軽に話せる匿名SNS</p>
         </div>
-        <%= link_to "投稿する", new_post_path, class: "button-primary" %>
-      </div>
-    </header>
 
-    <main class="site-main">
-      <% if notice %>
-        <p class="flash-notice"><%= notice %></p>
-      <% end %>
+        <nav class="toolbar" aria-label="メインメニュー">
+          <%= toolbar_link "ホーム", root_path, :home %>
+          <%= toolbar_link "通知", notifications_path, :bell, badge: unread_notifications_count %>
+          <% if logged_in? %>
+            <%= toolbar_link "自分の投稿", my_posts_path, :user %>
+          <% else %>
+            <%= toolbar_link "ログイン", new_session_path, :user %>
+          <% end %>
+          <%= link_to new_post_path, class: "toolbar-post" do %>
+            <%= icon(:pencil, size: 26) %><span class="toolbar-label">投稿する</span>
+          <% end %>
+        </nav>
 
-      <%= yield %>
-    </main>
+        <div class="account-box">
+          <% if logged_in? %>
+            <div class="account-name"><%= icon(:user, size: 20) %><span><%= current_user.name %></span></div>
+            <%= button_to session_path, method: :delete, class: "account-logout" do %>
+              <%= icon(:logout, size: 18) %>ログアウト
+            <% end %>
+          <% else %>
+            <p class="account-lead">はじめての方はこちら</p>
+            <%= link_to "新規登録", signup_path, class: "account-link account-link-primary" %>
+          <% end %>
+        </div>
+      </aside>
 
-    <footer class="site-footer">メガデスちゃんねる — 気軽に話せる匿名SNS</footer>
+      <%# 中央：スレッド一覧・スレッド画面など %>
+      <main class="site-main">
+        <% if notice %>
+          <p class="flash flash-notice"><%= notice %></p>
+        <% end %>
+        <% if alert %>
+          <p class="flash flash-alert"><%= alert %></p>
+        <% end %>
+
+        <%= yield %>
+      </main>
+
+      <%# 右：トレンドと広告枠（仮） %>
+      <aside class="sidebar-right">
+        <section class="side-box">
+          <h2 class="side-box-title"><%= icon(:trend, size: 20) %>トレンド</h2>
+          <% trends = trending_posts %>
+          <% if trends.any? %>
+            <ol class="trend-list">
+              <% trends.each do |post| %>
+                <li>
+                  <%= link_to post_path(post), class: "trend-item" do %>
+                    <span class="trend-title"><%= post_display_title(post) %></span>
+                    <span class="trend-meta">返信 <%= post.replies_count %>件・いいね <%= post.likes_count %></span>
+                  <% end %>
+                </li>
+              <% end %>
+            </ol>
+          <% else %>
+            <p class="side-empty">まだトレンドはありません。</p>
+          <% end %>
+        </section>
+
+        <section class="side-box ad-box" aria-label="広告">
+          <span class="ad-label">広告</span>
+          <p>広告スペース（仮）</p>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <nav class="footer-links">
+        <%= link_to "お問い合わせ", new_inquiry_path %>
+      </nav>
+      <p class="copyright">Copyright © 2020 shingo-shinjo Inc. All Rights Reserved.</p>
+    </footer>
   </body>
 </html>
