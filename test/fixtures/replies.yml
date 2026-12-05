@@ -1,0 +1,9 @@
+first:
+  post: one
+  body: 最初の返信
+  created_at: <%= 1.day.ago %>
+
+second:
+  post: one
+  body: 二つ目の返信
+  created_at: <%= 2.hours.ago %>

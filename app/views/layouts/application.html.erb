@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
   <head>
-    <title><%= content_for(:title) || "Anonymous Sns" %></title>
+    <title><%= content_for(:title) || "メガデスちゃんねる" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Anonymous Sns">
+    <meta name="application-name" content="メガデスちゃんねる">
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -24,6 +24,24 @@
   </head>
 
   <body>
-    <%= yield %>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div class="site-brand">
+          <%= link_to "メガデスちゃんねる", root_path, class: "site-title" %>
+          <p class="site-tagline">気軽に話せる匿名SNS</p>
+        </div>
+        <%= link_to "投稿する", new_post_path, class: "button-primary" %>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <% if notice %>
+        <p class="flash-notice"><%= notice %></p>
+      <% end %>
+
+      <%= yield %>
+    </main>
+
+    <footer class="site-footer">メガデスちゃんねる — 気軽に話せる匿名SNS</footer>
   </body>
 </html>

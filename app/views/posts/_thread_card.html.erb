@@ -1,0 +1,16 @@
+<%# ホームに並ぶスレッド1件分。カード全体がスレッド画面へのリンク %>
+<%= link_to post_path(post), id: dom_id(post), class: "thread-card" do %>
+  <div class="post-meta">
+    <span class="anonymous-label">匿名</span>
+    <time datetime="<%= post.created_at.iso8601 %>"><%= l post.created_at, format: :short_ja %></time>
+  </div>
+
+  <h3 class="post-title"><%= post.title.presence || "無題の投稿" %></h3>
+
+  <p class="thread-card-body"><%= post.body %></p>
+
+  <div class="thread-card-footer">
+    <span class="reply-count">💬 返信 <%= post.replies_count %>件</span>
+    <span class="thread-card-more">スレッドを見る →</span>
+  </div>
+<% end %>

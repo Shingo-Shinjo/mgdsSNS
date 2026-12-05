@@ -1,29 +1,14 @@
-
 <%= form_with(model: post, class: "post-form") do |form| %>
-  <% if post.errors.any? %>
-    <div class="form-errors">
-      <h2>投稿を保存できませんでした</h2>
-      <ul>
-        <% post.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+  <%= render "shared/form_errors", record: post %>
 
   <div class="form-field">
     <%= form.label :title, "タイトル" %>
-    <%= form.text_field :title,
-          placeholder: "投稿のタイトル（省略可）",
-          class: "form-input" %>
+    <%= form.text_field :title, placeholder: "投稿のタイトル（省略可）", class: "form-input", maxlength: 100 %>
   </div>
 
   <div class="form-field">
     <%= form.label :body, "本文" %>
-    <%= form.textarea :body,
-          placeholder: "自由に書いてみましょう。",
-          rows: 8,
-          class: "form-textarea" %>
+    <%= form.textarea :body, placeholder: "自由に書いてみましょう。", rows: 8, class: "form-textarea", required: true, maxlength: 2000 %>
   </div>
 
   <div class="form-actions">

@@ -1,0 +1,20 @@
+class RepliesController < ApplicationController
+  # POST /posts/:post_id/replies
+  def create
+    @post = Post.find(params.expect(:post_id))
+    @reply = @post.replies.build(reply_params)
+
+    if @reply.save
+      redirect_to post_path(@post, anchor: helpers.dom_id(@reply)), notice: "返信しました。"
+    else
+      # 失敗したらスレッド画面をエラー付きで表示し直す
+      @replies = @post.replies.order(:created_at)
+      render "posts/show", status: :unprocessable_content
+    end
+  end
+
+  private
+    def reply_params
+      params.expect(reply: [ :body ])
+    end
+end

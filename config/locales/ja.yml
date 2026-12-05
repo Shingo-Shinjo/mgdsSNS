@@ -1,0 +1,19 @@
+ja:
+  activerecord:
+    models:
+      post: 投稿
+      reply: 返信
+    attributes:
+      post:
+        title: タイトル
+        body: 本文
+      reply:
+        body: 返信
+  errors:
+    format: "%{attribute}%{message}"
+    messages:
+      blank: を入力してください
+      too_long: は%{count}文字以内で入力してください
+  time:
+    formats:
+      short_ja: "%Y/%m/%d %H:%M"

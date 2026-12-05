@@ -1,11 +1,8 @@
-<% content_for :title, "New post" %>
+<% content_for :title, "新しく投稿する | メガデスちゃんねる" %>
 
-<h1>New post</h1>
+<div class="form-page">
+  <%= link_to "← ホームに戻る", root_path, class: "back-link" %>
+  <h1 class="page-title">新しく投稿する</h1>
 
-<%= render "form", post: @post %>
-
-<br>
-
-<div>
-  <%= link_to "Back to posts", posts_path %>
+  <%= render "form", post: @post %>
 </div>

@@ -1,9 +1,11 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
 one:
-  title: MyString
-  body: MyText
+  title: よく伸びているスレッド
+  body: みんなで話しましょう
+  replies_count: 2
+  created_at: <%= 2.days.ago %>
 
 two:
-  title: MyString
-  body: MyText
+  title: 新しいスレッド
+  body: 返信はまだありません
+  replies_count: 0
+  created_at: <%= 1.hour.ago %>

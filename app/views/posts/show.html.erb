@@ -1,10 +1,21 @@
-<p style="color: green"><%= notice %></p>
+<% content_for :title, "#{@post.title.presence || "無題の投稿"} | メガデスちゃんねる" %>
 
-<%= render @post %>
+<div class="thread-page">
+  <%= link_to "← ホームに戻る", root_path, class: "back-link" %>
 
-<div>
-  <%= link_to "Edit this post", edit_post_path(@post) %> |
-  <%= link_to "Back to posts", posts_path %>
+  <%= render @post %>
 
-  <%= button_to "Destroy this post", @post, method: :delete %>
+  <section class="replies-section">
+    <h2 class="section-title">返信 <%= @post.replies_count %>件</h2>
+
+    <% if @replies.any? %>
+      <div class="replies-list">
+        <%= render partial: "replies/reply", collection: @replies %>
+      </div>
+    <% else %>
+      <p class="empty-message">まだ返信がありません。最初の返信をしてみましょう。</p>
+    <% end %>
+
+    <%= render "replies/form", post: @post, reply: @reply %>
+  </section>
 </div>

@@ -1,32 +1,15 @@
-<% content_for :title, "投稿一覧" %>
+<% content_for :title, "メガデスちゃんねる" %>
 
-<main class="posts-page">
-  <header class="page-header">
-    <div>
-      <h1>メガデスちゃんねる</h1>
-      <p>サブフレーズ</p>
+<section class="home">
+  <h2 class="section-title">盛り上がっているスレッド</h2>
+
+  <% if @posts.any? %>
+    <div class="thread-grid">
+      <%= render partial: "posts/thread_card", collection: @posts, as: :post %>
     </div>
-
-    <%= link_to "投稿する", new_post_path, class: "button-primary" %>
-  </header>
-
-  <section class="posts-section">
-    <h2>最近の投稿</h2>
-
-    <% if @posts.any? %>
-      <div class="posts-list">
-        <% @posts.each do |post| %>
-          <%= render post %>
-
-          <div class="post-actions">
-            <%= link_to "続きを読む", post_path(post) %>
-          </div>
-        <% end %>
-      </div>
-    <% else %>
-      <p class="empty-message">
-        まだ投稿がありません。最初の投稿をしてみましょう。
-      </p>
-    <% end %>
-  </section>
-</main>
+  <% else %>
+    <p class="empty-message">
+      まだスレッドがありません。最初の投稿をしてみましょう。
+    </p>
+  <% end %>
+</section>

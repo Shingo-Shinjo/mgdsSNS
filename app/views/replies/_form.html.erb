@@ -1,0 +1,12 @@
+<%= form_with(model: [ post, reply ], class: "reply-form") do |form| %>
+  <%= render "shared/form_errors", record: reply %>
+
+  <div class="form-field">
+    <%= form.label :body, "返信する" %>
+    <%= form.textarea :body, placeholder: "このスレッドに返信しましょう。", rows: 4, class: "form-textarea", required: true, maxlength: 1000 %>
+  </div>
+
+  <div class="form-actions">
+    <%= form.submit "返信する", class: "button-primary" %>
+  </div>
+<% end %>

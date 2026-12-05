@@ -10,11 +10,23 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_14_032406) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_05_034009) do
   create_table "posts", force: :cascade do |t|
     t.string "title"
     t.text "body"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "replies_count", default: 0, null: false
+    t.index ["replies_count", "created_at"], name: "index_posts_on_replies_count_and_created_at"
   end
+
+  create_table "replies", force: :cascade do |t|
+    t.integer "post_id", null: false
+    t.text "body", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["post_id"], name: "index_replies_on_post_id"
+  end
+
+  add_foreign_key "replies", "posts"
 end

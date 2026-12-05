@@ -1,0 +1,11 @@
+<article id="<%= dom_id reply %>" class="reply-card">
+  <div class="post-meta">
+    <span class="reply-number"><%= reply_counter + 1 %></span>
+    <span class="anonymous-label">匿名</span>
+    <time datetime="<%= reply.created_at.iso8601 %>"><%= l reply.created_at, format: :short_ja %></time>
+  </div>
+
+  <div class="post-body">
+    <%= simple_format(reply.body) %>
+  </div>
+</article>
