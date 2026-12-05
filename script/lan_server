@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# 自宅LAN内で、本番モード（production）でサーバーを起動する。
+#
+#   script/lan_server              # LAN 内の端末から http://<このPCのIP>:3000 で見られる
+#   BIND=127.0.0.1 script/lan_server  # このPCからだけ見られる（動作確認用）
+#
+# - ルーターのポート開放はしない前提。インターネットからは見えない。
+# - HTTPS ではなく HTTP。パスワードは LAN 内を暗号化されずに流れるので、家族など信頼できる範囲だけで使う。
+# - データは storage/production*.sqlite3 と storage/ の画像。バックアップは storage/ ごとコピーする。
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+export RAILS_ENV=production
+export SOLID_QUEUE_IN_PUMA=1   # 画像の解析などのバックグラウンド処理を、Webサーバーの中で一緒に動かす
+BIND="${BIND:-0.0.0.0}"
+PORT="${PORT:-3000}"
+
+if [ ! -f config/master.key ] && [ -z "${RAILS_MASTER_KEY:-}" ]; then
+  echo "config/master.key がありません。本番モードには必要です。" >&2
+  exit 1
+fi
+
+bin/rails db:prepare          # 本番用DB（本体・キャッシュ・ジョブ・通信用）を作成／更新
+bin/rails assets:precompile   # CSS などを public/assets に書き出す
+
+ip=$(hostname -I 2>/dev/null | awk '{print $1}')
+echo "起動します： http://${ip:-<このPCのIP>}:${PORT}  （止めるときは Ctrl + C）"
+exec bin/rails server -b "$BIND" -p "$PORT"

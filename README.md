@@ -11,6 +11,7 @@
 - お問い合わせフォーム
 
 仕組みの詳しい説明は [docs/architecture.md](docs/architecture.md) にまとめています。
+自宅LAN内での運用手順は [docs/operations.md](docs/operations.md) にあります。
 
 ## 動かし方
 
