@@ -1,0 +1,6 @@
+<%# 検索欄。ワードか #タグ（空白区切りで組み合わせ可） %>
+<%= form_with url: search_path, method: :get, class: [ "search-form", css ], role: "search" do |form| %>
+  <%= icon(:search, size: 18) %>
+  <%= form.search_field :q, value: (params[:q] if controller_name == "searches"),
+        placeholder: "キーワード・#タグで検索", "aria-label": "検索", class: "search-input" %>
+<% end %>

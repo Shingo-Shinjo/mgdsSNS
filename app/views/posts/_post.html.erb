@@ -8,7 +8,7 @@
   <h1 class="post-title post-title-large"><%= post.title.presence || "無題の投稿" %></h1>
 
   <div class="post-body">
-    <%= simple_format(post.body) %>
+    <%= format_post_body(post.body) %>
   </div>
 
   <%= render "shared/attached_image", record: post, css: "post-image" %>

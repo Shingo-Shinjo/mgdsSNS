@@ -881,3 +881,72 @@ a { color: var(--blue-700); }
   .card-image { margin-top: 8px; border-radius: 8px; }
   .thread-card.has-image .thread-card-body { -webkit-line-clamp: 2; }
 }
+
+/* ---------- タグ・検索 ---------- */
+.hashtag {
+  position: relative;
+  z-index: 1; /* カード全体のリンクより手前に出して、タグを押せるようにする */
+  display: inline-block; /* 1行に収まるなら「#」と文字の間で折り返さない */
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--blue-600);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hashtag:hover { text-decoration: underline; }
+
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--muted);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.search-form:focus-within {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px var(--blue-100);
+  color: var(--blue-600);
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+}
+
+.page-search { margin-bottom: 16px; }
+
+.search-help {
+  color: var(--muted);
+  line-height: 2;
+}
+
+.search-help code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--blue-50);
+  color: var(--blue-700);
+}
+
+.search-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0 0 14px;
+  color: var(--blue-900);
+  font-weight: 700;
+}
+
+.hashtag-title { color: var(--blue-600); font-size: 1.2rem; }
+.search-count { color: var(--muted); font-size: 0.85rem; font-weight: 400; }

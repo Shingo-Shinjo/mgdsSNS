@@ -1,0 +1,31 @@
+<% content_for :title, "#{@search.query.presence || "検索"} | メガデスちゃんねる" %>
+
+<section>
+  <h1 class="section-title">検索</h1>
+
+  <%= render "searches/form", css: "page-search" %>
+
+  <% if @search.blank? %>
+    <p class="search-help">
+      スレッドのタイトルと本文から探します（返信は対象外）。<br>
+      <code>#タグ</code> でタグ検索、<code>#雑談 猫</code> のように空白で区切ると、すべてを満たすスレッドを探します。
+    </p>
+  <% else %>
+    <p class="search-summary">
+      <% if @search.tag_only? %>
+        <span class="hashtag-title">#<%= @search.tags.first %></span> のスレッド
+      <% else %>
+        「<%= @search.query %>」の検索結果
+      <% end %>
+      <span class="search-count"><%= @posts.size %>件<%= "（新しい順に最大#{PostSearch::MAX_RESULTS}件）" if @posts.size >= PostSearch::MAX_RESULTS %></span>
+    </p>
+
+    <% if @posts.any? %>
+      <div class="thread-grid">
+        <%= render partial: "posts/thread_card", collection: @posts, as: :post %>
+      </div>
+    <% else %>
+      <p class="empty-message">見つかりませんでした。別のキーワードやタグで探してみてください。</p>
+    <% end %>
+  <% end %>
+</section>

@@ -44,6 +44,7 @@
 
         <nav class="toolbar" aria-label="メインメニュー">
           <%= toolbar_link "ホーム", root_path, :home %>
+          <%= toolbar_link "検索", search_path, :search %>
           <%= toolbar_link "通知", notifications_path, :bell, badge: unread_notifications_count %>
           <% if logged_in? %>
             <%= toolbar_link "自分の投稿", my_posts_path, :user %>
@@ -82,6 +83,8 @@
 
       <%# 右：トレンドと広告枠（仮） %>
       <aside class="sidebar-right">
+        <%= render "searches/form", css: "side-search" %>
+
         <section class="side-box">
           <h2 class="side-box-title"><%= icon(:trend, size: 20) %>トレンド</h2>
           <% trends = trending_posts %>

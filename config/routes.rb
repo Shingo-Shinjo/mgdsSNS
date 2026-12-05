@@ -18,6 +18,9 @@ Rails.application.routes.draw do
 
   resources :notifications, only: %i[ index ]
 
+  # 検索（ワード・#タグ）
+  get "search" => "searches#show", as: :search
+
   # ログイン中のユーザー自身のページ
   namespace :my do
     resources :posts, only: %i[ index ]

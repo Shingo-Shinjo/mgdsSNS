@@ -9,7 +9,7 @@
     <%= link_to (post.title.presence || "無題の投稿"), post_path(post), class: "card-link" %>
   </h3>
 
-  <p class="thread-card-body"><%= post.body %></p>
+  <p class="thread-card-body"><%= link_hashtags(post.body) %></p>
 
   <% if post.image.attached? %>
     <%# 16:9 の枠に cover で収める。縦長・横長どちらでもカードの形が変わらない %>
