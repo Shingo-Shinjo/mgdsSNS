@@ -33,3 +33,6 @@
 # Ignore key files for decrypting credentials and more.
 /config/*.key
 
+
+# Python のキャッシュ（フックのスクリプトを読み込んだときにできる）
+__pycache__/
