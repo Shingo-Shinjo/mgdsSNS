@@ -38,7 +38,7 @@ gem "kamal", require: false
 gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 2.0"
+gem "image_processing", "~> 2.3"
 # image_processing 2.x からは画像ライブラリが自動で入らないので、libvips を使うための gem を明示する
 gem "ruby-vips", "~> 2.2"
 
